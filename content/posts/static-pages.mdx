@@ -1,0 +1,49 @@
+export const metadata = {
+  title: "把 Next.js 静态网站部署到 GitHub Pages",
+  description: "从一个刷新后找不到的文章页开始，看看构建产物如何对应到浏览器里的网址。",
+  date: "2026-12-13",
+  tags: ["Next.js", "GitHub Pages"],
+  draft: false,
+};
+
+在首页点开文章没有问题，复制链接到新窗口却遇到 404。排查这类问题时，我会先看构建后的文件夹。浏览器里的这条路径，在磁盘上对应哪个文件？
+
+## 把网址写成目录
+
+以这篇文章为例，浏览器访问的是 `/blog/static-pages/`。如果目录里有一个 `index.html`，静态服务器就能直接把它交给浏览器。即使读者没有先打开首页，这条链接也能用。
+
+```ts
+const config = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+};
+
+export default config;
+```
+
+这里的两个关键选项是静态导出和结尾斜杠。前者把页面写进 `out/`，后者让文章落到 `out/blog/static-pages/index.html`。图片则在发布前压缩好，线上不需要图片处理服务。
+
+## 构建时列出文章
+
+目录名中的 `[slug]` 只是一个参数。构建工具还需要知道该生成哪些路径。把文章清单映射为参数数组，就能让每篇已发表的文章都获得独立页面。
+
+```ts
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map(({ slug }) => ({ slug }));
+}
+```
+
+这里有个容易遗漏的细节。首页可能只展示最近三篇，但生成路径时要传入全部文章。否则写到第四篇时，最早的那篇就失去了入口。
+
+## 在本地模拟线上访问
+
+开发服务器可以即时生成页面。检查部署结果时，直接启动一个只读取静态文件的服务更可靠。
+
+```bash
+pnpm build
+pnpm preview
+```
+
+在新窗口里直接打开文章，刷新一次，再输入一个不存在的地址。前两次应该读到正文，最后一次应该看到 404 页面。把这三个动作放进浏览器测试，每次发布前就能自动验证。
