@@ -1,6 +1,6 @@
 # Jankeize 个人网站开发方案
 
-> **项目状态**　首版已完成本地开发和静态构建验证。线上状态以 [GitHub Actions 运行记录](https://github.com/Jankeize/Jankeize.github.io/actions) 和正式域名实测为准。
+> **项目状态**　首版已于 2026 年 12 月 13 日上线。[首版提交](https://github.com/Jankeize/Jankeize.github.io/commit/8049255) 通过了 8 项单元测试和 6 项本地浏览器测试。[GitHub Actions 构建与部署](https://github.com/Jankeize/Jankeize.github.io/actions/runs/49107160611) 成功后，桌面与手机视口下的 6 项测试在[正式网站](https://jankeize.github.io/)复测通过。
 
 | 项目 | 约定 |
 | --- | --- |
@@ -183,8 +183,8 @@ export default nextConfig;
 ### 第四阶段 · 首次发布
 
 - [x] 生成站点地图，检查页面元数据、资源路径和外部链接。
-- [ ] 启用部署任务，检查 GitHub Actions 运行记录及 Pages 发布地址。
-- [ ] 在正式域名验证首页、文章详情、文章归档、图片、主题切换和 404 页面。
+- [x] 启用部署任务，检查 GitHub Actions 运行记录及 Pages 发布地址。
+- [x] 在正式域名验证首页、文章详情、文章归档、图片、主题切换和 404 页面。
 
 **验收**　推送到 `main` 后网站自动更新，检查失败时跳过部署。若新版本上线后出现问题，在 `main` 撤销对应变更并重新通过工作流发布。
 
